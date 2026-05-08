@@ -3,378 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desiyanti - Koleksi Fashion Pink Fuchsia</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/lucide.min.js"></script>
+    <title>Pinky Store - Shopping & Receipt</title>
+    <!-- Menggunakan font Google agar tampilan lebih cantik -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --fuchsia: #d11d5e;
-            --light-fuchsia: #fce4ec;
-            --deep-fuchsia: #a31548;
+            --pink-primary: #ff85a2;
+            --pink-secondary: #f06292;
+            --pink-bg: #ffeef2;
             --white: #ffffff;
-            --dark: #2d2d2d;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            --text-dark: #4a4a4a;
         }
 
         body {
-            background-color: #fff9fb;
-            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--pink-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        /* --- Header --- */
-        header {
+        .container {
             background: var(--white);
-            padding: 20px 5%;
+            width: 100%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.2);
+        }
+
+        h1 {
+            color: var(--pink-secondary);
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Daftar Produk */
+        .product-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(209, 29, 94, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background: var(--pink-bg);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            transition: transform 0.2s;
         }
 
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--fuchsia);
-            font-weight: 700;
+        .product-item:hover {
+            transform: scale(1.02);
         }
 
-        .cart-trigger {
-            position: relative;
-            cursor: pointer;
-            background: var(--light-fuchsia);
-            padding: 10px;
-            border-radius: 50%;
-            transition: 0.3s;
-        }
-
-        .cart-trigger:hover {
-            background: var(--fuchsia);
-            color: white;
-        }
-
-        #cart-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--dark);
-            color: white;
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 10px;
-        }
-
-        /* --- Hero --- */
-        .hero {
-            padding: 60px 5%;
-            text-align: center;
-            background: linear-gradient(135deg, var(--light-fuchsia) 0%, #fff 100%);
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            color: var(--deep-fuchsia);
-            margin-bottom: 10px;
-        }
-
-        /* --- Grid Produk --- */
-        .products-container {
-            padding: 40px 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .product-card {
-            background: var(--white);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--light-fuchsia);
-            transition: 0.3s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(209, 29, 94, 0.15);
-        }
-
-        .product-img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-        }
-
-        .product-info {
-            padding: 20px;
-            text-align: center;
-        }
-
-        .product-info h3 {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-
-        .price {
-            color: var(--fuchsia);
-            font-weight: 700;
-            font-size: 1.2rem;
+        .product-info b {
             display: block;
-            margin-bottom: 15px;
+            font-size: 1.1rem;
         }
 
         .btn-add {
-            background: var(--fuchsia);
+            background: var(--pink-secondary);
             color: white;
             border: none;
-            padding: 12px 25px;
-            border-radius: 30px;
+            padding: 8px 15px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
-            width: 100%;
-            transition: 0.3s;
         }
 
-        .btn-add:hover {
-            background: var(--deep-fuchsia);
-        }
-
-        /* --- Sidebar Keranjang --- */
-        .cart-sidebar {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 380px;
-            height: 100%;
-            background: white;
-            z-index: 1001;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-            transition: 0.4s ease;
-            display: flex;
-            flex-direction: column;
-            padding: 30px;
-        }
-
-        .cart-sidebar.open {
-            right: 0;
-        }
-
-        .cart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid var(--light-fuchsia);
-            padding-bottom: 15px;
-        }
-
-        .cart-items {
-            flex-grow: 1;
-            overflow-y: auto;
+        /* Keranjang */
+        .cart-box {
+            margin-top: 30px;
+            border-top: 2px dashed var(--pink-primary);
+            padding-top: 20px;
         }
 
         .cart-item {
             display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .cart-item img {
-            width: 60px;
-            height: 60px;
-            border-radius: 10px;
-            object-fit: cover;
-        }
-
-        .cart-footer {
-            margin-top: 20px;
-        }
-
-        .total-price {
-            display: flex;
             justify-content: space-between;
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
         }
 
-        .btn-checkout {
-            background: #25D366;
-            color: white;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .total-wrapper {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--pink-secondary);
+            text-align: right;
+        }
+
+        /* Tombol Aksi */
+        .action-buttons {
+            margin-top: 25px;
+            display: grid;
             gap: 10px;
+        }
+
+        .btn-pay {
+            background: #4caf50;
+            color: white;
+            border: none;
             padding: 15px;
-            border-radius: 15px;
-            font-weight: 700;
-            transition: 0.3s;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
         }
 
-        .btn-checkout:hover {
-            background: #128C7E;
+        .btn-print {
+            background: var(--pink-primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
         }
 
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.4);
+        /* CSS KHUSUS STRUK (Hanya Muncul Saat Print) */
+        #receipt-area {
             display: none;
-            z-index: 1000;
         }
 
-        .overlay.show {
-            display: block;
+        @media print {
+            body * { visibility: hidden; }
+            #receipt-area, #receipt-area * { visibility: visible; }
+            #receipt-area {
+                display: block;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                color: black;
+                font-family: 'Courier New', Courier, monospace;
+            }
+            .no-print { display: none; }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <div class="logo">Desiyanti.</div>
-    <div class="cart-trigger" onclick="toggleCart()">
-        <i data-lucide="shopping-bag"></i>
-        <span id="cart-badge">0</span>
-    </div>
-</header>
+<div class="container">
+    <h1>🎀 Pinky Store 🎀</h1>
 
-<div class="overlay" id="overlay" onclick="toggleCart()"></div>
-
-<div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-        <h2>Pesanan Anda</h2>
-        <i data-lucide="x" onclick="toggleCart()" style="cursor:pointer"></i>
-    </div>
-    <div class="cart-items" id="cartList">
-        <!-- Item masuk ke sini -->
-    </div>
-    <div class="cart-footer">
-        <div class="total-price">
-            <span>Total:</span>
-            <span id="totalDisplay">Rp 0</span>
+    <!-- Menu Produk -->
+    <div id="menu">
+        <div class="product-item">
+            <div class="product-info">
+                <b>Lipstik Sakura</b>
+                <span>Rp 45,000</span>
+            </div>
+            <button class="btn-add" onclick="tambahKeKeranjang('Lipstik Sakura', 45000)">+</button>
         </div>
-        <a href="javascript:void(0)" class="btn-checkout" onclick="sendWA()">
-            <i data-lucide="message-circle"></i> Pesan via WhatsApp
-        </a>
+        <div class="product-item">
+            <div class="product-info">
+                <b>Bedak Pinky</b>
+                <span>Rp 85,000</span>
+            </div>
+            <button class="btn-add" onclick="tambahKeKeranjang('Bedak Pinky', 85000)">+</button>
+        </div>
+        <div class="product-item">
+            <div class="product-info">
+                <b>Pita Rambut</b>
+                <span>Rp 15,000</span>
+            </div>
+            <button class="btn-add" onclick="tambahKeKeranjang('Pita Rambut', 15000)">+</button>
+        </div>
+    </div>
+
+    <!-- Tampilan Keranjang -->
+    <div class="cart-box">
+        <h3>Keranjang Belanja</h3>
+        <div id="cart-list">
+            <p style="color: #999; font-size: 0.8rem;">Belum ada barang...</p>
+        </div>
+        <div class="total-wrapper">
+            Total: Rp <span id="total-harga">0</span>
+        </div>
+    </div>
+
+    <!-- Tombol Aksi -->
+    <div class="action-buttons">
+        <button class="btn-pay" onclick="prosesBayar()">💳 Bayar Sekarang (WhatsApp)</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Cetak Struk</button>
     </div>
 </div>
 
-<section class="hero">
-    <h1>Desiyanti Store</h1>
-    <p>Koleksi Eksklusif Pria & Wanita dengan Sentuhan Fuchsia</p>
-</section>
-
-<div class="products-container" id="productGrid"></div>
+<!-- TEMPLATE STRUK (Tersembunyi) -->
+<div id="receipt-area">
+    <div style="text-align: center; border-bottom: 1px solid #000; padding-bottom: 10px;">
+        <h2 style="margin:0">PINKY STORE</h2>
+        <p style="margin:5px 0">Pesanan Online</p>
+        <small id="receipt-date"></small>
+    </div>
+    <div id="receipt-items" style="margin-top: 15px;">
+        <!-- Item struk akan muncul di sini -->
+    </div>
+    <div style="border-top: 1px solid #000; margin-top: 15px; padding-top: 10px; text-align: right;">
+        <b id="receipt-total-akhir"></b>
+    </div>
+    <center style="margin-top: 20px;">
+        <p>Terima kasih sudah order, Cantik! ✨</p>
+    </center>
+</div>
 
 <script>
-    // Inisialisasi Ikon
-    lucide.createIcons();
+    let keranjang = [];
+    let totalHarga = 0;
 
-    // Data Produk
-    const products = [
-        { id: 1, name: "Dress Fuchsia Glamour", price: 275000, img: "https://images.unsplash.com/photo-1518917232260-0e613b775518?w=500" },
-        { id: 2, name: "Kemeja Pria Soft Pink", price: 185000, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500" },
-        { id: 3, name: "Blouse Wanita Cantik", price: 150000, img: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500" },
-        { id: 4, name: "Outer Unisex Premium", price: 320000, img: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=500" }
-    ];
-
-    let cart = [];
-
-    // Render Produk ke Halaman
-    function renderProducts() {
-        const grid = document.getElementById('productGrid');
-        grid.innerHTML = products.map(p => `
-            <div class="product-card">
-                <img src="${p.img}" class="product-img">
-                <div class="product-info">
-                    <h3>${p.name}</h3>
-                    <span class="price">Rp ${p.price.toLocaleString('id-ID')}</span>
-                    <button class="btn-add" onclick="addToCart(${p.id})">Tambah Ke Keranjang</button>
-                </div>
-            </div>
-        `).join('');
+    function tambahKeKeranjang(nama, harga) {
+        keranjang.push({ nama, harga });
+        totalHarga += harga;
+        updateTampilan();
     }
 
-    function toggleCart() {
-        document.getElementById('cartSidebar').classList.toggle('open');
-        document.getElementById('overlay').classList.toggle('show');
-    }
+    function updateTampilan() {
+        const cartList = document.getElementById('cart-list');
+        const totalText = document.getElementById('total-harga');
+        const receiptItems = document.getElementById('receipt-items');
+        const receiptTotal = document.getElementById('receipt-total-akhir');
+        const receiptDate = document.getElementById('receipt-date');
 
-    function addToCart(id) {
-        const product = products.find(p => p.id === id);
-        const itemInCart = cart.find(item => item.id === id);
-
-        if (itemInCart) {
-            itemInCart.qty++;
-        } else {
-            cart.push({ ...product, qty: 1 });
-        }
+        // Update di layar
+        cartList.innerHTML = '';
+        receiptItems.innerHTML = '';
         
-        updateUI();
-        toggleCart(); // Buka keranjang tiap nambah produk
-    }
-
-    function updateUI() {
-        const list = document.getElementById('cartList');
-        const badge = document.getElementById('cart-badge');
-        const totalDisp = document.getElementById('totalDisplay');
-        
-        badge.innerText = cart.reduce((acc, curr) => acc + curr.qty, 0);
-        
-        let total = 0;
-        list.innerHTML = cart.map(item => {
-            total += (item.price * item.qty);
-            return `
+        keranjang.forEach((item) => {
+            cartList.innerHTML += `
                 <div class="cart-item">
-                    <img src="${item.img}">
-                    <div style="flex-grow:1">
-                        <h4 style="font-size:14px">${item.name}</h4>
-                        <small>${item.qty} x Rp ${item.price.toLocaleString('id-ID')}</small>
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        if(cart.length === 0) list.innerHTML = `<p style="text-align:center; color:#888;">Keranjang Anda masih kosong.</p>`;
-        
-        totalDisp.innerText = `Rp ${total.toLocaleString('id-ID')}`;
-    }
-
-    function sendWA() {
-        if (cart.length === 0) return alert("Keranjang masih kosong!");
-
-        let message = `Halo Desiyanti Store, saya ingin memesan:\n\n`;
-        cart.forEach(item => {
-            message += `- ${item.name} (${item.qty}x)\n`;
+                    <span>${item.nama}</span>
+                    <span>Rp ${item.harga.toLocaleString()}</span>
+                </div>`;
+            
+            // Update untuk struk sekaligus
+            receiptItems.innerHTML += `
+                <div style="display:flex; justify-content:space-between">
+                    <span>${item.nama}</span>
+                    <span>${item.harga.toLocaleString()}</span>
+                </div>`;
         });
-        
-        const total = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
-        message += `\n*Total Akhir: Rp ${total.toLocaleString('id-ID')}*`;
-        
-        const phone = "628XXXXXXXXX"; // GANTI DENGAN NOMOR WA ANDA
-        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-        window.open(url, '_blank');
+
+        totalText.innerText = totalHarga.toLocaleString();
+        receiptTotal.innerText = "TOTAL: Rp " + totalHarga.toLocaleString();
+        receiptDate.innerText = new Date().toLocaleString('id-ID');
     }
 
-    renderProducts();
+    function prosesBayar() {
+        if (keranjang.length === 0) {
+            alert("Keranjang masih kosong!");
+            return;
+        }
+
+        const nomorAdmin = "628123456789"; // GANTI DENGAN NOMOR WA ANDA
+        let text = "Halo Pinky Store! 🎀\nSaya ingin membeli:\n\n";
+        
+        keranjang.forEach((item, index) => {
+            text += `${index + 1}. ${item.nama} - Rp ${item.harga.toLocaleString()}\n`;
+        });
+
+        text += `\n*Total Akhir: Rp ${totalHarga.toLocaleString()}*`;
+        text += `\n\nMohon rincian pembayarannya ya!`;
+
+        const linkWA = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(text)}`;
+        window.open(linkWA, '_blank');
+    }
 </script>
 
 </body>
-  </html>
+</html>
